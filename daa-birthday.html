@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For My Love Duaa 💖</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+    body {
+        margin: 0;
+        font-family: 'Poppins', sans-serif;
+        background: linear-gradient(135deg, #ffe6f0, #e6f7ff);
+        height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        overflow: hidden;
+        text-align: center;
+    }
+
+    .box {
+        background: white;
+        padding: 40px 30px;
+        border-radius: 30px;
+        box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+        max-width: 400px;
+        width: 90%;
+        animation: pop 1.2s ease;
+    }
+
+    h1 {
+        color: #ff4081;
+        margin-bottom: 15px;
+    }
+
+    p {
+        font-size: 18px;
+        color: #444;
+        margin-bottom: 30px;
+    }
+
+    .buttons {
+        display: flex;
+        justify-content: space-around;
+        position: relative;
+    }
+
+    button {
+        padding: 12px 30px;
+        font-size: 18px;
+        border: none;
+        border-radius: 25px;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+
+    #yesBtn {
+        background: #ff4081;
+        color: white;
+    }
+
+    #yesBtn:hover {
+        transform: scale(1.1);
+    }
+
+    #noBtn {
+        background: #ccc;
+        color: #333;
+        position: absolute;
+    }
+
+    .heart {
+        position: fixed;
+        bottom: -20px;
+        font-size: 20px;
+        animation: floatUp 7s linear infinite;
+        opacity: 0.7;
+    }
+
+    @keyframes floatUp {
+        0% { transform: translateY(0); opacity: 0; }
+        10% { opacity: 1; }
+        100% { transform: translateY(-110vh); opacity: 0; }
+    }
+
+    @keyframes pop {
+        from { transform: scale(0.8); opacity: 0; }
+        to { transform: scale(1); opacity: 1; }
+    }
+</style>
+</head>
+
+<body>
+
+<script>
+    // Floating hearts
+    function heart() {
+        const h = document.createElement("div");
+        h.className = "heart";
+        h.innerHTML = "💖";
+        h.style.left = Math.random() * 100 + "vw";
+        h.style.animationDuration = (5 + Math.random() * 4) + "s";
+        document.body.appendChild(h);
+        setTimeout(() => h.remove(), 9000);
+    }
+    setInterval(heart, 500);
+
+    // No button escape
+    function moveNo() {
+        const btn = document.getElementById("noBtn");
+        const x = Math.random() * 250 - 120;
+        const y = Math.random() * 150 - 75;
+        btn.style.transform = `translate(${x}px, ${y}px)`;
+    }
+
+    // Yes click
+    function sayYes() {
+        document.body.innerHTML = `
+        <div class="box">
+            <h1>Yayyy 😍💖</h1>
+            <p>
+                I knew it 😌<br><br>
+                I love you too Duaa ❤️<br>
+                More than anything in this world 🌍
+            </p>
+            <h2>Happy Birthday My Love 🎂🎉</h2>
+        </div>
+        `;
+    }
+</script>
+
+<div class="box">
+    <h1>Duaa 💕</h1>
+    <p>
+        I have one small question for you 🙈<br><br>
+        <strong>Do you love me?</strong>
+    </p>
+
+    <div class="buttons">
+        <button id="yesBtn" onclick="sayYes()">YES 💖</button>
+        <button id="noBtn" onmouseover="moveNo()">NO 🙃</button>
+    </div>
+</div>
+
+</body>
+</html>
